@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matemáticas para Manu — Práctica 7° básico</title>
+<meta name="description" content="Aplicación de práctica de Matemática 7° básico: secuencias, álgebra, ecuaciones, valor posicional, fracciones, decimales y porcentajes. Con juego rápido y prueba simulada.">
+<meta name="theme-color" content="#141b3c">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta property="og:title" content="Matemáticas para Manu">
+<meta property="og:description" content="Práctica interactiva para la prueba de síntesis de 7° básico.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --navy:#141b3c; --navy2:#1b2452; --navy3:#232e66;
+    --cyan:#37c8f5; --cyan2:#7fe3ff; --morado:#7b5cff; --naranjo:#ff9337; --naranjo2:#ffb03b;
+    --verde:#3ddc84; --rojo:#ff5d6c; --texto:#eef2ff; --texto2:#aab4e6;
+    --card:#1d2650; --borde:#31408f;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  body{margin:0; font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:linear-gradient(180deg,#10162e 0%, #141b3c 40%, #1a2150 100%); color:var(--texto);
+    min-height:100vh;}
+  .wrap{max-width:900px; margin:0 auto; padding:12px 14px 90px;}
+  /* ---------- banner ---------- */
+  .banner{border-radius:18px; overflow:hidden; border:2px solid var(--borde);
+    box-shadow:0 0 30px rgba(55,200,245,.25); margin-bottom:14px;}
+  .banner img, .banner svg{display:block; width:100%; height:auto;}
+  /* ---------- navegación ---------- */
+  nav{position:fixed; bottom:0; left:0; right:0; background:rgba(16,22,46,.97);
+    border-top:1px solid var(--borde); display:flex; justify-content:center; gap:2px; padding:6px 4px;
+    z-index:50; backdrop-filter:blur(6px);}
+  nav button{flex:1; max-width:150px; background:none; border:none; color:var(--texto2); font-size:11px;
+    padding:6px 2px; border-radius:10px; cursor:pointer; line-height:1.25;}
+  nav button .ico{display:block; font-size:20px; margin-bottom:2px;}
+  nav button.act{color:#fff; background:var(--navy3);}
+  /* ---------- tarjetas ---------- */
+  .card{background:var(--card); border:1px solid var(--borde); border-radius:16px; padding:16px; margin:10px 0;}
+  h1{font-size:22px; margin:8px 0;} h2{font-size:18px; margin:6px 0 10px; color:var(--cyan2);}
+  h3{font-size:15px; margin:12px 0 6px; color:var(--naranjo2);}
+  p{line-height:1.5; margin:8px 0;}
+  .sub{color:var(--texto2); font-size:13px;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px;}
+  .temaBtn{display:flex; align-items:center; gap:12px; width:100%; text-align:left; background:var(--navy3);
+    color:var(--texto); border:1px solid var(--borde); border-radius:14px; padding:13px 14px; font-size:15px;
+    cursor:pointer; transition:transform .08s;}
+  .temaBtn:active{transform:scale(.97);}
+  .temaBtn .em{font-size:26px;} .temaBtn small{display:block; color:var(--texto2); font-size:12px; margin-top:2px;}
+  .pill{display:inline-block; background:var(--navy3); border:1px solid var(--borde); border-radius:999px;
+    padding:3px 12px; font-size:12px; color:var(--texto2); margin:2px 4px 2px 0;}
+  .pill b{color:var(--naranjo2);}
+  /* ---------- botones ---------- */
+  .btn{background:linear-gradient(135deg,var(--cyan),var(--morado)); color:#fff; border:none;
+    border-radius:12px; padding:12px 20px; font-size:15px; font-weight:700; cursor:pointer; margin:4px 6px 4px 0;}
+  .btn.naranjo{background:linear-gradient(135deg,var(--naranjo),#ff6a3d);}
+  .btn.gris{background:var(--navy3); border:1px solid var(--borde); color:var(--texto2); font-weight:400;}
+  .btn.chico{padding:8px 14px; font-size:13px;}
+  .btn:disabled{opacity:.45; cursor:default;}
+  /* ---------- ejercicio ---------- */
+  .enun{font-size:17px; line-height:1.55; margin:6px 0 14px;}
+  .enun b{color:var(--cyan2);}
+  input.resp{width:100%; max-width:280px; background:#0e1430; color:#fff; border:2px solid var(--borde);
+    border-radius:12px; padding:12px 14px; font-size:18px; outline:none;}
+  input.resp:focus{border-color:var(--cyan);}
+  .unidad{font-size:15px; color:var(--texto2); margin-left:8px;}
+  .ops{display:grid; gap:8px; margin:8px 0;}
+  .ops button{background:#0e1430; border:2px solid var(--borde); color:var(--texto); border-radius:12px;
+    padding:12px 14px; font-size:16px; text-align:left; cursor:pointer;}
+  .ops button.sel{border-color:var(--cyan); background:var(--navy3);}
+  .ops button.ok{border-color:var(--verde); background:rgba(61,220,132,.12);}
+  .ops button.mal{border-color:var(--rojo); background:rgba(255,93,108,.12);}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; min-height:46px;}
+  .chip{background:#0e1430; border:2px solid var(--borde); border-radius:12px; padding:10px 16px;
+    font-size:17px; cursor:pointer; user-select:none;}
+  .chip.usado{opacity:.25; pointer-events:none;}
+  .zonaOrden{border:2px dashed var(--borde); border-radius:12px; padding:8px; min-height:52px;
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
+  .zonaOrden .chip{border-color:var(--morado);}
+  .feedback{border-radius:14px; padding:14px; margin:12px 0; font-size:15px; line-height:1.55;}
+  .feedback.ok{background:rgba(61,220,132,.12); border:1px solid var(--verde);}
+  .feedback.mal{background:rgba(255,93,108,.10); border:1px solid var(--rojo);}
+  .feedback .tit{font-weight:800; font-size:17px; margin-bottom:6px;}
+  .feedback.ok .tit{color:var(--verde);} .feedback.mal .tit{color:var(--rojo);}
+  .racha{font-size:14px; color:var(--naranjo2); font-weight:700;}
+  canvas.pie{display:block; margin:6px auto 10px; max-width:100%;}
+  /* ---------- barra progreso / prueba ---------- */
+  .barra{height:10px; background:#0e1430; border-radius:999px; overflow:hidden; margin:8px 0;}
+  .barra i{display:block; height:100%; background:linear-gradient(90deg,var(--cyan),var(--morado)); border-radius:999px;}
+  .statfila{display:flex; justify-content:space-between; align-items:center; padding:9px 2px;
+    border-bottom:1px solid rgba(49,64,143,.5); font-size:14px;}
+  .medalla{font-size:18px; margin-left:4px;}
+  .notaBig{font-size:44px; font-weight:900; text-align:center; margin:6px 0;}
+  .centrado{text-align:center;}
+  table.mini{width:100%; border-collapse:collapse; font-size:13px; margin:8px 0;}
+  table.mini td, table.mini th{border:1px solid var(--borde); padding:6px 8px; text-align:left;}
+  table.mini th{color:var(--cyan2); font-weight:700;}
+  .acordeon{border:1px solid var(--borde); border-radius:12px; margin:8px 0; overflow:hidden;}
+  .acordeon>button{width:100%; background:var(--navy3); color:var(--texto); border:none; text-align:left;
+    padding:13px 14px; font-size:15px; font-weight:700; cursor:pointer;}
+  .acordeon .cuerpo{display:none; padding:12px 14px; font-size:14.5px; line-height:1.55;}
+  .acordeon.abierto .cuerpo{display:block;}
+  .ojo{background:rgba(255,147,55,.10); border-left:4px solid var(--naranjo); border-radius:8px;
+    padding:10px 12px; margin:8px 0; font-size:14px;}
+  .ejemplo{background:rgba(55,200,245,.08); border-left:4px solid var(--cyan); border-radius:8px;
+    padding:10px 12px; margin:8px 0; font-size:14px;}
+  .crono{font-variant-numeric:tabular-nums; font-weight:800; color:var(--cyan2);}
+  sup{font-size:.7em;}
+  @media (min-width:700px){
+    nav{position:sticky; top:0; bottom:auto; border-top:none; border-bottom:1px solid var(--borde); margin-bottom:10px;}
+    .wrap{padding-bottom:20px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="banner" id="banner">
+    <!-- Si existe banner-manu.png junto al archivo, reemplaza al SVG -->
+    <svg viewBox="0 0 1200 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Matemáticas para Manu">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2a2f6e"/><stop offset="1" stop-color="#141b3c"/>
+        </linearGradient>
+        <linearGradient id="tit" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#7fe3ff"/><stop offset="1" stop-color="#37c8f5"/>
+        </linearGradient>
+        <linearGradient id="nar" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#ffb03b"/><stop offset="1" stop-color="#ff6a3d"/>
+        </linearGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <rect width="1200" height="330" fill="url(#bg)"/>
+      <g opacity=".18" fill="none" stroke="#7fe3ff" stroke-width="2">
+        <path d="M0 30 H1200 M0 300 H1200"/>
+      </g>
+      <g font-family="Arial, sans-serif" opacity=".8">
+        <text x="60" y="80" font-size="40" fill="#7b5cff">△</text>
+        <text x="120" y="180" font-size="34" fill="#ff9337">x²</text>
+        <text x="70" y="260" font-size="30" fill="#3ddc84">6−2+1</text>
+        <text x="200" y="120" font-size="30" fill="#37c8f5">π</text>
+        <text x="180" y="250" font-size="34" fill="#ffb03b">◻</text>
+        <text x="1080" y="90" font-size="34" fill="#3ddc84">3+2=5</text>
+        <text x="1030" y="180" font-size="38" fill="#7b5cff">◇</text>
+        <text x="1090" y="260" font-size="34" fill="#37c8f5">n+1</text>
+        <text x="950" y="120" font-size="30" fill="#ff9337">%</text>
+        <text x="960" y="250" font-size="30" fill="#7fe3ff">10³</text>
+      </g>
+      <g text-anchor="middle" font-family="Arial Black, Arial, sans-serif">
+        <text x="600" y="120" font-size="64" font-weight="900" fill="url(#tit)" filter="url(#glow)">MATEMÁTICAS</text>
+        <text x="600" y="195" font-size="58" font-weight="900" fill="url(#nar)" filter="url(#glow)">para MANU</text>
+        <text x="600" y="245" font-size="22" fill="#aab4e6" font-family="Arial, sans-serif">Aplicación de práctica · Prueba de síntesis · 7° básico</text>
+        <text x="600" y="285" font-size="16" fill="#6f7bc4" font-family="Arial, sans-serif">Secuencias · Álgebra · Ecuaciones · Orden · Fracciones y % · Decimales</text>
+      </g>
+    </svg>
+  </div>
+
+  <nav id="nav"></nav>
+  <div id="app"></div>
+</div>
+
+<script>
+// ============================================================
+// Matemáticas para Manu — núcleo de generadores de ejercicios
+// Lógica pura, sin DOM. Testeable en Node.
+// Cada generador retorna:
+// { tema, formato: 'input'|'mc'|'order', enunciado, respuesta,
+//   opciones?, orden?, explicacion, unidad? }
+// Para 'input': respuesta = valor canónico (número o string fracción).
+// Para 'mc': opciones = [..], respuesta = índice correcto.
+// Para 'order': orden = arreglo de etiquetas en orden correcto.
+// ============================================================
+
+const MMCore = (() => {
+
+  // ---------- utilidades ----------
+  const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1)); // entero [a,b]
+  const pick = arr => arr[ri(0, arr.length - 1)];
+  const shuffle = arr => {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = ri(0, i);
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+
+  // formateo chileno: coma decimal, punto de miles
+  function fmt(n, dec) {
+    if (dec === undefined) dec = Number.isInteger(n) ? 0 : 2;
+    let s = n.toFixed(dec);
+    let [ent, d] = s.split(".");
+    const neg = ent.startsWith("-");
+    if (neg) ent = ent.slice(1);
+    ent = ent.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    let out = (neg ? "−" : "") + ent;
+    if (d && parseInt(d, 10) !== 0) out += "," + d.replace(/0+$/, "");
+    else if (d && dec > 0 && parseInt(d, 10) === 0) out += "";
+    return out;
+  }
+  const money = n => "$" + fmt(n, 0);
+
+  // parseo de respuesta del usuario: acepta coma o punto decimal,
+  // puntos de miles, espacios, signo − o -, y fracciones "a/b"
+  function parseUser(str) {
+    if (str === null || str === undefined) return null;
+    let s = String(str).trim().replace(/\s+/g, "").replace(/−/g, "-").replace(/\$/g, "");
+    if (s === "") return null;
+    if (/^-?\d+\/\d+$/.test(s)) {
+      const [a, b] = s.split("/").map(Number);
+      if (b === 0) return null;
+      return { frac: [a, b], val: a / b };
+    }
+    // si tiene coma: coma = decimal, puntos = miles
+    if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+    else if (/^\-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ""); // solo miles
+    const v = Number(s);
+    return isNaN(v) ? null : { frac: null, val: v };
+  }
+
+  // corrección de input numérico / fracción
+  function checkInput(userStr, respuesta) {
+    const u = parseUser(userStr);
+    if (!u) return false;
+    if (typeof respuesta === "string" && respuesta.includes("/")) {
+      const [ra, rb] = respuesta.split("/").map(Number);
+      if (u.frac) {
+        // fracción equivalente
+        return ra * u.frac[1] === rb * u.frac[0];
+      }
+      return Math.abs(u.val - ra / rb) < 1e-6;
+    }
+    const target = Number(respuesta);
+    return Math.abs(u.val - target) < 0.005;
+  }
+
+  // ---------- TEMA 1: Secuencias ----------
+  function genSecuencia() {
+    const tipo = pick(["paso", "posicion", "reglaMC"]);
+    if (tipo === "paso") {
+      const a = ri(-10, 40), d = pick([2, 3, 4, 5, 6, 7, 8, 9]) * pick([1, -1]);
+      const terms = [0, 1, 2, 3, 4].map(k => a + k * d);
+      const idx = pick([3, 4]); // pedir 4° o 5°
+      const shown = terms.map((t, i) => i === idx ? "___" : fmt(t)).join("; ");
+      return {
+        tema: 1, formato: "input",
+        enunciado: `La secuencia parte en ${fmt(a)} y ${d > 0 ? "suma " + d : "resta " + (-d)} cada vez:<br><b>${shown}</b><br>¿Qué número va en el espacio?`,
+        respuesta: terms[idx],
+        explicacion: `Cada término ${d > 0 ? "suma " + d + " al" : "resta " + (-d) + " al"} anterior: ${fmt(terms[idx - 1])} ${d > 0 ? "+ " + d : "− " + (-d)} = ${fmt(terms[idx])}.`
+      };
+    }
+    if (tipo === "posicion") {
+      const A = ri(2, 9), B = ri(-5, 9), n = ri(4, 12);
+      const regla = `${A}n ${B >= 0 ? "+ " + B : "− " + (-B)}`;
+      return {
+        tema: 1, formato: "input",
+        enunciado: `La regla de posición de una secuencia es <b>${regla}</b> (n es el lugar del término).<br>¿Cuál es el término número <b>${n}</b>?`,
+        respuesta: A * n + B,
+        explicacion: `Sustituyo n = ${n}: ${A} × ${n} ${B >= 0 ? "+ " + B : "− " + (-B)} = ${fmt(A * n)} ${B >= 0 ? "+ " + B : "− " + (-B)} = ${fmt(A * n + B)}.`
+      };
+    }
+    // reglaMC: identificar la regla de paso
+    const a = ri(1, 30), d = pick([3, 4, 5, 6, 7, 8, 9]);
+    const terms = [0, 1, 2, 3].map(k => a + k * d);
+    const correctaMC = `Parte en ${a} y suma ${d}`;
+    const candidatos = [
+      `Parte en ${a} y suma ${d + 1}`,
+      `Parte en ${d} y suma ${a}`,
+      `Parte en ${a} y multiplica por ${d}`,
+      `Parte en ${a} y suma ${d - 1}`,
+      `Parte en ${a + 1} y suma ${d}`
+    ];
+    const distr = [];
+    for (const cnd of candidatos) {
+      if (cnd !== correctaMC && !distr.includes(cnd) && distr.length < 3) distr.push(cnd);
+    }
+    const ops = shuffle([correctaMC, ...distr]);
+    return {
+      tema: 1, formato: "mc",
+      enunciado: `Observa la secuencia: <b>${terms.map(t => fmt(t)).join("; ")}; ...</b><br>¿Cuál es la regla?`,
+      opciones: ops,
+      respuesta: ops.indexOf(correctaMC),
+      explicacion: `Del primer al segundo término hay ${fmt(terms[1])} − ${fmt(terms[0])} = ${d}, y el salto se repite: la regla es partir en ${a} y sumar ${d}.`
+    };
+  }
+
+  // ---------- TEMA 2: Notación algebraica ----------
+  function genAlgebra() {
+    const tipo = pick(["maqAdelante", "maqInversa", "sustituir", "reducirMC", "vf"]);
+    if (tipo === "maqAdelante") {
+      const a = ri(2, 9), b = ri(1, 15), signo = pick([1, -1]), x = ri(2, 12);
+      const out = a * x + signo * b;
+      return {
+        tema: 2, formato: "input",
+        enunciado: `Una máquina hace <b>× ${a}</b> y luego <b>${signo > 0 ? "+" : "−"} ${b}</b>.<br>Si entra <b>${x}</b>, ¿qué número sale?`,
+        respuesta: out,
+        explicacion: `${a} × ${x} = ${a * x}, y luego ${a * x} ${signo > 0 ? "+" : "−"} ${b} = ${fmt(out)}. Con letra: la salida es ${a}x ${signo > 0 ? "+" : "−"} ${b}.`
+      };
+    }
+    if (tipo === "maqInversa") {
+      const a = ri(2, 9), b = ri(1, 15), x = ri(2, 12);
+      const out = a * x + b;
+      return {
+        tema: 2, formato: "input",
+        enunciado: `Una máquina hace <b>× ${a}</b> y luego <b>+ ${b}</b>, y la salida fue <b>${fmt(out)}</b>.<br>¿Qué número entró?`,
+        respuesta: x,
+        explicacion: `Voy al revés con las operaciones inversas: ${fmt(out)} − ${b} = ${fmt(out - b)}, y ${fmt(out - b)} ÷ ${a} = ${x}. Comprobación hacia adelante: ${a} × ${x} + ${b} = ${fmt(out)}.`
+      };
+    }
+    if (tipo === "sustituir") {
+      const p = ri(2, 9), q = ri(2, 6);
+      const modo = pick(["lineal", "producto", "division"]);
+      if (modo === "lineal") {
+        const c1 = ri(2, 6), c2 = ri(2, 6), signo = pick([1, -1]);
+        const val = c1 * p + signo * c2 * q;
+        return {
+          tema: 2, formato: "input",
+          enunciado: `Si <b>p = ${p}</b> y <b>q = ${q}</b>, calcula: <b>${c1}p ${signo > 0 ? "+" : "−"} ${c2}q</b>`,
+          respuesta: val,
+          explicacion: `Reemplazo: ${c1} × ${p} ${signo > 0 ? "+" : "−"} ${c2} × ${q} = ${c1 * p} ${signo > 0 ? "+" : "−"} ${c2 * q} = ${fmt(val)}. Primero multiplico, después ${signo > 0 ? "sumo" : "resto"}.`
+        };
+      }
+      if (modo === "producto") {
+        const k = ri(1, 10);
+        return {
+          tema: 2, formato: "input",
+          enunciado: `Si <b>p = ${p}</b> y <b>q = ${q}</b>, calcula: <b>pq + ${k}</b>`,
+          respuesta: p * q + k,
+          explicacion: `pq significa p × q: ${p} × ${q} = ${p * q}, más ${k} da ${fmt(p * q + k)}.`
+        };
+      }
+      const mult = ri(2, 5);
+      const pp = q * mult; // divisible
+      return {
+        tema: 2, formato: "input",
+        enunciado: `Si <b>p = ${pp}</b> y <b>q = ${q}</b>, calcula: <b>p/q</b>`,
+        respuesta: mult,
+        explicacion: `p/q significa p ÷ q: ${pp} ÷ ${q} = ${mult}.`
+      };
+    }
+    if (tipo === "reducirMC") {
+      const a = ri(2, 8), c = ri(1, a - 1) * pick([1, -1]), b = ri(1, 9), d = ri(1, 9) * pick([1, -1]);
+      const cx = a + c, cn = b + d;
+      const term = (k, v) => {
+        if (k === 0) return v === "" ? "0" : "";
+        return `${k}${v}`;
+      };
+      const exprIni = `${a}x ${b >= 0 ? "+ " + b : "− " + (-b)} ${c >= 0 ? "+ " + c + "x" : "− " + (-c) + "x"} ${d >= 0 ? "+ " + d : "− " + (-d)}`;
+      const fx = (px, pn) => {
+        let s = "";
+        if (px !== 0) s += `${px}x`;
+        if (pn !== 0) s += (s ? (pn > 0 ? " + " : " − ") : (pn > 0 ? "" : "−")) + Math.abs(pn);
+        if (s === "") s = "0";
+        return s;
+      };
+      const correcta = fx(cx, cn);
+      const set = new Set([correcta]);
+      const distractores = [];
+      const cand = [fx(cx + cn, 0), fx(a - c === 0 ? cx + 1 : a - c, cn), `${cx + cn}x²`, fx(cx, b - d === cn ? cn + 2 : b - d), fx(cx + 1, cn)];
+      for (const dd of cand) {
+        if (!set.has(dd) && distractores.length < 3) { set.add(dd); distractores.push(dd); }
+      }
+      const ops = shuffle([correcta, ...distractores]);
+      return {
+        tema: 2, formato: "mc",
+        enunciado: `Reduce los términos semejantes: <b>${exprIni}</b>`,
+        opciones: ops,
+        respuesta: ops.indexOf(correcta),
+        explicacion: `Junto las x: ${a}x ${c >= 0 ? "+ " + c + "x" : "− " + (-c) + "x"} = ${cx}x. Junto los números: ${b >= 0 ? b : "−" + (-b)} ${d >= 0 ? "+ " + d : "− " + (-d)} = ${cn}. Resultado: ${correcta}. Las x nunca se mezclan con los números sueltos.`
+      };
+    }
+    // vf
+    const n1 = ri(2, 6), n2 = ri(2, 6);
+    const casos = [
+      { af: `${n1}x + ${n2}x = ${n1 + n2}x`, ok: true, exp: `Sumar términos semejantes junta los coeficientes: ${n1} + ${n2} = ${n1 + n2}, y el tipo (x) no cambia.` },
+      { af: `${n1}x + ${n2}x = ${n1 + n2}x²`, ok: false, exp: `Falso: al sumar no aparece x². Lo correcto es ${n1 + n2}x. El cuadrado aparece al multiplicar: x × x = x².` },
+      { af: `x + x = x²`, ok: false, exp: `Falso: x + x = 2x. En cambio, x × x = x². Sumar junta; multiplicar eleva.` },
+      { af: `${n1}x significa ${n1} × x`, ok: true, exp: `Verdadero: entre número y letra el signo de multiplicación se omite.` },
+      { af: `${n1}x + ${n2}y = ${n1 + n2}xy`, ok: false, exp: `Falso: ${n1}x y ${n2}y no son términos semejantes (tipos distintos), no se pueden juntar. La expresión queda tal cual.` }
+    ];
+    const c = pick(casos);
+    const ops = ["Verdadero", "Falso"];
+    return {
+      tema: 2, formato: "mc",
+      enunciado: `¿Verdadero o falso?<br><b>${c.af}</b>`,
+      opciones: ops,
+      respuesta: c.ok ? 0 : 1,
+      explicacion: c.exp
+    };
+  }
+
+  // ---------- TEMA 3: Ecuaciones ----------
+  function genEcuacion() {
+    const tipo = pick(["suma", "producto", "dosPasos", "dosLados", "problema"]);
+    if (tipo === "suma") {
+      const x = ri(3, 40), a = ri(2, 25), resta = pick([true, false]);
+      if (resta) {
+        return {
+          tema: 3, formato: "input",
+          enunciado: `Resuelve: <b>x − ${a} = ${x - a}</b>`,
+          respuesta: x,
+          explicacion: `El ${a} está restando, así que lo sumo a ambos lados: x = ${x - a} + ${a} = ${x}. Comprobación: ${x} − ${a} = ${x - a}. ✔`
+        };
+      }
+      return {
+        tema: 3, formato: "input",
+        enunciado: `Resuelve: <b>x + ${a} = ${x + a}</b>`,
+        respuesta: x,
+        explicacion: `El ${a} está sumando, así que lo resto a ambos lados: x = ${x + a} − ${a} = ${x}. Comprobación: ${x} + ${a} = ${x + a}. ✔`
+      };
+    }
+    if (tipo === "producto") {
+      const x = ri(2, 12), a = ri(2, 9), div = pick([true, false]);
+      if (div) {
+        return {
+          tema: 3, formato: "input",
+          enunciado: `Resuelve: <b>x/${a} = ${x}</b>`,
+          respuesta: x * a,
+          explicacion: `El ${a} está dividiendo, así que multiplico ambos lados por ${a}: x = ${x} × ${a} = ${x * a}. Comprobación: ${x * a} ÷ ${a} = ${x}. ✔`
+        };
+      }
+      return {
+        tema: 3, formato: "input",
+        enunciado: `Resuelve: <b>${a}x = ${a * x}</b>`,
+        respuesta: x,
+        explicacion: `El ${a} está multiplicando, así que divido ambos lados por ${a}: x = ${a * x} ÷ ${a} = ${x}. Comprobación: ${a} × ${x} = ${a * x}. ✔`
+      };
+    }
+    if (tipo === "dosPasos") {
+      const x = ri(2, 15), a = ri(2, 9), b = ri(1, 20), signo = pick([1, -1]);
+      const c = a * x + signo * b;
+      return {
+        tema: 3, formato: "input",
+        enunciado: `Resuelve: <b>${a}x ${signo > 0 ? "+ " + b : "− " + b} = ${fmt(c)}</b>`,
+        respuesta: x,
+        explicacion: `Paso 1: ${signo > 0 ? "resto " + b : "sumo " + b} a ambos lados: ${a}x = ${fmt(c)} ${signo > 0 ? "− " + b : "+ " + b} = ${fmt(a * x)}. Paso 2: divido por ${a}: x = ${fmt(a * x)} ÷ ${a} = ${x}. Comprobación: ${a} × ${x} ${signo > 0 ? "+ " + b : "− " + b} = ${fmt(c)}. ✔`
+      };
+    }
+    if (tipo === "dosLados") {
+      const x = ri(2, 12), c = ri(1, 4), a = c + ri(1, 4), d = ri(2, 20);
+      const b = (c - a) * x + d; // a x + b = c x + d  => b = (c-a)x + d
+      const bTxt = b >= 0 ? "+ " + b : "− " + (-b);
+      return {
+        tema: 3, formato: "input",
+        enunciado: `Resuelve: <b>${a}x ${bTxt} = ${c === 1 ? "" : c}x + ${d}</b>`,
+        respuesta: x,
+        explicacion: `Resto ${c === 1 ? "x" : c + "x"} a ambos lados: ${a - c}x ${bTxt} = ${d}. ${b >= 0 ? "Resto " + b : "Sumo " + (-b)}: ${a - c}x = ${d - b}. Divido por ${a - c}: x = ${x}. Comprobación: lado izquierdo ${a} × ${x} ${bTxt} = ${a * x + b}; lado derecho ${c} × ${x} + ${d} = ${c * x + d}. Iguales. ✔`
+      };
+    }
+    // problema
+    const plantilla = pick(["compra", "doble", "edades"]);
+    if (plantilla === "compra") {
+      const n = ri(2, 6), precio = ri(3, 20) * 100, extra = ri(2, 10) * 100;
+      const total = n * precio + extra;
+      const objeto = pick(["láminas", "lápices", "chocolates", "sobres de figuritas"]);
+      const extraObj = pick(["una bolsa", "un jugo", "una goma"]);
+      return {
+        tema: 3, formato: "input", unidad: "$",
+        enunciado: `Manu compró <b>${n} ${objeto}</b> del mismo precio y ${extraObj} de <b>${money(extra)}</b>. Pagó <b>${money(total)}</b> en total.<br>¿Cuánto costó cada uno? (solo el número)`,
+        respuesta: precio,
+        explicacion: `Llamo x al precio: ${n}x + ${fmt(extra)} = ${fmt(total)}. Resto ${fmt(extra)}: ${n}x = ${fmt(total - extra)}. Divido por ${n}: x = ${money(precio)}. Comprobación: ${n} × ${fmt(precio)} + ${fmt(extra)} = ${fmt(total)}. ✔`
+      };
+    }
+    if (plantilla === "doble") {
+      const x = ri(4, 25), mult = pick([2, 3]), k = ri(2, 15), signo = pick([1, -1]);
+      const res = mult * x + signo * k;
+      const multTxt = mult === 2 ? "El doble" : "El triple";
+      return {
+        tema: 3, formato: "input",
+        enunciado: `${multTxt} de un número, ${signo > 0 ? "aumentado" : "disminuido"} en ${k}, da <b>${fmt(res)}</b>.<br>¿Cuál es el número?`,
+        respuesta: x,
+        explicacion: `Ecuación: ${mult}x ${signo > 0 ? "+ " + k : "− " + k} = ${fmt(res)}. ${signo > 0 ? "Resto" : "Sumo"} ${k}: ${mult}x = ${fmt(mult * x)}. Divido por ${mult}: x = ${x}.`
+      };
+    }
+    const x = ri(8, 16), k = ri(2, 6);
+    const total = x + (x + k);
+    return {
+      tema: 3, formato: "input", unidad: "años",
+      enunciado: `Manu tiene x años y su hermana tiene <b>${k} años más</b>. Entre los dos suman <b>${total} años</b>.<br>¿Cuántos años tiene Manu?`,
+      respuesta: x,
+      explicacion: `Ecuación: x + (x + ${k}) = ${total}, es decir 2x + ${k} = ${total}. Resto ${k}: 2x = ${total - k}. Divido por 2: x = ${x}. Manu tiene ${x} y su hermana ${x + k}. ✔`
+    };
+  }
+
+  // ---------- TEMA 4: Valor posicional y orden ----------
+  const FRACS = [[1, 2], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5], [1, 10], [3, 10], [7, 10], [9, 10]];
+  function genOrden() {
+    const tipo = pick(["ordenar", "mayorMC", "estandarAordinaria", "ordinariaAestandarMC"]);
+    if (tipo === "ordenar") {
+      // 4 números: 1 entero negativo, 1 decimal negativo o fracción, 2 decimales positivos
+      let items = [];
+      const usados = new Set();
+      const add = (label, val) => {
+        if (!usados.has(val)) { usados.add(val); items.push({ label, val }); }
+      };
+      add(String(-ri(1, 9)), -ri(1, 9)); // placeholder, se corrige abajo
+      items = [];
+      usados.clear();
+      const e = -ri(2, 9); add(fmt(e), e);
+      const f = pick(FRACS); add(`${f[0]}/${f[1]}`, f[0] / f[1]);
+      let intentos = 0;
+      while (items.length < 4 && intentos < 30) {
+        intentos++;
+        const d = ri(1, 249) / 100 * pick([1, 1, 1, -1]);
+        const dv = Math.round(d * 100) / 100;
+        add(fmt(dv, 2), dv);
+      }
+      const orden = items.slice().sort((a, b) => a.val - b.val).map(i => i.label);
+      return {
+        tema: 4, formato: "order",
+        enunciado: `Toca los números <b>de menor a mayor</b>:`,
+        items: shuffle(items.map(i => i.label)),
+        orden,
+        respuesta: orden.join("|"),
+        explicacion: `Convierto todo a decimal y ubico en la recta: ${items.slice().sort((a, b) => a.val - b.val).map(i => `${i.label}${i.label.includes("/") ? " (= " + fmt(i.val, 2) + ")" : ""}`).join(" < ")}. Los negativos siempre quedan a la izquierda del cero.`
+      };
+    }
+    if (tipo === "mayorMC") {
+      const f = pick(FRACS);
+      const fv = f[0] / f[1];
+      let dv = Math.round((fv + pick([-1, 1]) * ri(3, 12) / 100) * 100) / 100;
+      if (dv === fv) dv += 0.05;
+      const ops = [`${f[0]}/${f[1]}`, fmt(dv, 2)];
+      const correcta = fv > dv ? 0 : 1;
+      return {
+        tema: 4, formato: "mc",
+        enunciado: `¿Cuál es <b>mayor</b>?`,
+        opciones: ops,
+        respuesta: correcta,
+        explicacion: `${f[0]}/${f[1]} = ${f[0]} ÷ ${f[1]} = ${fmt(fv, 2)}. Comparando ${fmt(fv, 2)} con ${fmt(dv, 2)}, el mayor es ${ops[correcta]}.`
+      };
+    }
+    if (tipo === "estandarAordinaria") {
+      const coef = pick([ri(1, 9), ri(11, 99) / 10]);
+      const exp = ri(3, 5);
+      const val = Math.round(coef * Math.pow(10, exp));
+      const coefTxt = Number.isInteger(coef) ? String(coef) : fmt(coef, 1);
+      return {
+        tema: 4, formato: "input",
+        enunciado: `Escribe en <b>forma ordinaria</b> (número normal): <b>${coefTxt} × 10<sup>${exp}</sup></b>`,
+        respuesta: val,
+        explicacion: `10<sup>${exp}</sup> = ${fmt(Math.pow(10, exp))}. Corro la coma de ${coefTxt} ${exp} lugares a la derecha: ${fmt(val)}.`
+      };
+    }
+    const coefN = ri(11, 99); // 1,1 a 9,9
+    const exp = ri(3, 5);
+    const val = coefN * Math.pow(10, exp - 1);
+    const coefTxt = fmt(coefN / 10, 1);
+    const correcta = `${coefTxt} × 10^${exp}`;
+    const ops = shuffle([correcta, `${coefTxt} × 10^${exp + 1}`, `${coefTxt} × 10^${exp - 1}`, `${coefN} × 10^${exp}`]);
+    return {
+      tema: 4, formato: "mc",
+      enunciado: `¿Cuál es la <b>forma estándar</b> de <b>${fmt(val)}</b>?`,
+      opciones: ops.map(o => o.replace(/\^(\d+)/, "×EXP$1").replace("×EXP", "^")), // se renderiza aparte
+      opcionesHtml: ops.map(o => o.replace(/\^(\d+)/, "<sup>$1</sup>")),
+      respuesta: ops.indexOf(correcta),
+      explicacion: `Pongo la coma tras la primera cifra (${coefTxt}) y cuento los lugares corridos: ${exp}. Queda ${coefTxt} × 10<sup>${exp}</sup>. El primer número debe estar entre 1 y 10.`
+    };
+  }
+
+  // ---------- TEMA 5: Fracciones, decimales y porcentajes ----------
+  const FDP = [
+    [1, 2, 0.5, 50], [1, 4, 0.25, 25], [3, 4, 0.75, 75], [1, 5, 0.2, 20], [2, 5, 0.4, 40],
+    [3, 5, 0.6, 60], [4, 5, 0.8, 80], [1, 10, 0.1, 10], [3, 10, 0.3, 30], [7, 10, 0.7, 70],
+    [9, 10, 0.9, 90], [1, 20, 0.05, 5], [3, 20, 0.15, 15], [1, 25, 0.04, 4], [2, 25, 0.08, 8], [1, 100, 0.01, 1]
+  ];
+  function genFDP() {
+    const tipo = pick(["convertir", "pctCantidad", "circular", "descuento", "compararMC"]);
+    if (tipo === "convertir") {
+      const [a, b, dec, pct] = pick(FDP);
+      const modo = pick(["f2d", "f2p", "d2p", "p2d", "p2f", "d2f"]);
+      if (modo === "f2d") return {
+        tema: 5, formato: "input",
+        enunciado: `Escribe <b>${a}/${b}</b> como <b>decimal</b>:`,
+        respuesta: dec,
+        explicacion: `Divido numerador por denominador: ${a} ÷ ${b} = ${fmt(dec, 2)}.`
+      };
+      if (modo === "f2p") return {
+        tema: 5, formato: "input", unidad: "%",
+        enunciado: `Escribe <b>${a}/${b}</b> como <b>porcentaje</b> (solo el número):`,
+        respuesta: pct,
+        explicacion: `${a}/${b} = ${fmt(dec, 2)} y multiplico por 100: ${fmt(pct)}%.`
+      };
+      if (modo === "d2p") return {
+        tema: 5, formato: "input", unidad: "%",
+        enunciado: `Escribe <b>${fmt(dec, 2)}</b> como <b>porcentaje</b> (solo el número):`,
+        respuesta: pct,
+        explicacion: `Multiplico por 100 (la coma corre dos lugares a la derecha): ${fmt(pct)}%.`
+      };
+      if (modo === "p2d") return {
+        tema: 5, formato: "input",
+        enunciado: `Escribe <b>${fmt(pct)}%</b> como <b>decimal</b>:`,
+        respuesta: dec,
+        explicacion: `Divido por 100 (la coma corre dos lugares a la izquierda): ${fmt(dec, 2)}.`
+      };
+      if (modo === "p2f") return {
+        tema: 5, formato: "input",
+        enunciado: `Escribe <b>${fmt(pct)}%</b> como <b>fracción simplificada</b> (formato a/b):`,
+        respuesta: `${a}/${b}`,
+        explicacion: `${fmt(pct)}% = ${fmt(pct)}/100, y simplifico dividiendo arriba y abajo por ${100 / b * gcd(a, 1) === 0 ? "" : fmt(100 * a / pct / (100 / pct) || 1)}${""}` ,
+        explicacionOverride: true
+      };
+      return {
+        tema: 5, formato: "input",
+        enunciado: `Escribe <b>${fmt(dec, 2)}</b> como <b>fracción simplificada</b> (formato a/b):`,
+        respuesta: `${a}/${b}`,
+        explicacion: `${fmt(dec, 2)} = ${fmt(pct)}/100 y simplifico: ${a}/${b}.`
+      };
+    }
+    if (tipo === "pctCantidad") {
+      const p = pick([10, 20, 25, 50, 75, 5, 15, 30, 40, 1]);
+      const base = pick([200, 300, 400, 500, 600, 800, 1000, 1200, 1500, 2000, 2500, 3000, 90, 120, 160, 240, 480]);
+      const val = base * p / 100;
+      if (!Number.isInteger(val)) return genFDP();
+      let atajo;
+      if (p === 50) atajo = `el 50% es la mitad: ${fmt(base)} ÷ 2 = ${fmt(val)}`;
+      else if (p === 25) atajo = `el 25% es la cuarta parte: ${fmt(base)} ÷ 4 = ${fmt(val)}`;
+      else if (p === 75) atajo = `el 75% son tres cuartos: (${fmt(base)} ÷ 4) × 3 = ${fmt(val)}`;
+      else if (p === 10) atajo = `el 10% se obtiene dividiendo por 10: ${fmt(val)}`;
+      else if (p === 1) atajo = `el 1% se obtiene dividiendo por 100: ${fmt(val)}`;
+      else if (p === 5) atajo = `el 10% es ${fmt(base / 10)} y el 5% es su mitad: ${fmt(val)}`;
+      else if (p === 15) atajo = `10% = ${fmt(base / 10)} y 5% = ${fmt(base / 20)}; sumados: ${fmt(val)}`;
+      else atajo = `multiplico: ${fmt(p / 100, 2)} × ${fmt(base)} = ${fmt(val)}`;
+      return {
+        tema: 5, formato: "input",
+        enunciado: `Calcula el <b>${p}%</b> de <b>${fmt(base)}</b>:`,
+        respuesta: val,
+        explicacion: `«De» significa multiplicar, pero hay atajo: ${atajo}.`
+      };
+    }
+    if (tipo === "circular") {
+      // 4 categorías, una incógnita; a veces segunda parte "cuántos"
+      const cats = shuffle(["fútbol", "vóleibol", "básquetbol", "natación", "atletismo", "tenis"]).slice(0, 4);
+      let p1 = ri(3, 9) * 5, p2 = ri(2, 6) * 5, p3 = ri(1, 4) * 5;
+      while (p1 + p2 + p3 >= 95) { p3 = 5; p2 = ri(2, 4) * 5; p1 = ri(3, 6) * 5; }
+      const px = 100 - p1 - p2 - p3;
+      const conPersonas = pick([true, false]);
+      const N = pick([200, 300, 400, 500, 40, 80, 120]);
+      const sectores = [[cats[0], p1], [cats[1], p2], [cats[2], p3], [cats[3], null]];
+      if (!conPersonas) {
+        return {
+          tema: 5, formato: "input", unidad: "%", grafico: { sectores, incognita: cats[3], valores: [p1, p2, p3, px] },
+          enunciado: `El gráfico muestra el deporte favorito de un curso. ¿Qué <b>porcentaje</b> prefiere <b>${cats[3]}</b>? (solo el número)`,
+          respuesta: px,
+          explicacion: `Los sectores siempre suman 100%: ${cats[3]} = 100 − (${p1} + ${p2} + ${p3}) = ${px}%.`
+        };
+      }
+      const objetivo = pick([[cats[0], p1], [cats[3], px]]);
+      const cant = N * objetivo[1] / 100;
+      if (!Number.isInteger(cant)) return genFDP();
+      return {
+        tema: 5, formato: "input", grafico: { sectores, incognita: cats[3], valores: [p1, p2, p3, px] },
+        enunciado: `El gráfico muestra el deporte favorito de <b>${N} estudiantes</b> (${cats[3]} es el sector que falta). ¿Cuántos estudiantes prefieren <b>${objetivo[0]}</b>?`,
+        respuesta: cant,
+        explicacion: `${objetivo[0] === cats[3] ? `Primero el sector que falta: 100 − (${p1} + ${p2} + ${p3}) = ${px}%. ` : ""}El ${objetivo[1]}% de ${N} = ${fmt(objetivo[1] / 100, 2)} × ${N} = ${fmt(cant)} estudiantes.`
+      };
+    }
+    if (tipo === "descuento") {
+      const precio = pick([5000, 6000, 8000, 9000, 10000, 12000, 15000, 20000, 4000]);
+      const p = pick([10, 20, 25, 30, 40, 50]);
+      const dcto = precio * p / 100;
+      const paga = precio - dcto;
+      const preguntaPaga = pick([true, true, false]);
+      const producto = pick(["polera", "mochila", "libro", "juego", "zapatilla"]);
+      if (preguntaPaga) return {
+        tema: 5, formato: "input", unidad: "$",
+        enunciado: `Una ${producto} cuesta <b>${money(precio)}</b> y tiene <b>${p}% de descuento</b>.<br>¿Cuánto se <b>paga</b> finalmente? (solo el número)`,
+        respuesta: paga,
+        explicacion: `Dos pasos. Descuento: ${p}% de ${fmt(precio)} = ${money(dcto)}. Pago: ${fmt(precio)} − ${fmt(dcto)} = ${money(paga)}.`
+      };
+      return {
+        tema: 5, formato: "input", unidad: "$",
+        enunciado: `Una ${producto} cuesta <b>${money(precio)}</b> y tiene <b>${p}% de descuento</b>.<br>¿Cuántos pesos se <b>descuentan</b>? (solo el número)`,
+        respuesta: dcto,
+        explicacion: `El descuento es el ${p}% de ${fmt(precio)} = ${fmt(p / 100, 2)} × ${fmt(precio)} = ${money(dcto)}. (Ojo: preguntan el descuento, no lo que se paga).`
+      };
+    }
+    // compararMC: mayor entre fracción, decimal y porcentaje
+    const [a, b, dec, pct] = pick(FDP.filter(f => f[3] >= 20 && f[3] <= 90));
+    let d2 = Math.round((dec + pick([-1, 1]) * ri(2, 8) / 100) * 100) / 100;
+    let p3 = pct + pick([-1, 1]) * ri(1, 7);
+    const trio = [
+      { label: `${a}/${b}`, val: dec },
+      { label: fmt(d2, 2), val: d2 },
+      { label: fmt(p3) + "%", val: p3 / 100 }
+    ];
+    const vals = trio.map(t => t.val);
+    if (new Set(vals).size < 3) return genFDP();
+    const maxi = trio.reduce((m, t) => t.val > m.val ? t : m, trio[0]);
+    const ops = shuffle(trio.map(t => t.label));
+    return {
+      tema: 5, formato: "mc",
+      enunciado: `¿Cuál de estos números es el <b>mayor</b>?`,
+      opciones: ops,
+      respuesta: ops.indexOf(maxi.label),
+      explicacion: `Traduzco todo a decimal: ${a}/${b} = ${fmt(dec, 2)}; ${fmt(d2, 2)}; ${fmt(p3)}% = ${fmt(p3 / 100, 2)}. El mayor es ${maxi.label}.`
+    };
+  }
+
+  // ---------- TEMA 6: Decimales (suma y resta) ----------
+  function genDecimal() {
+    const tipo = pick(["suma", "resta", "contexto", "completar"]);
+    const d2 = () => ri(100, 2999) / 100; // 1,00 a 29,99
+    const r2 = v => Math.round(v * 100) / 100;
+    if (tipo === "suma") {
+      const a = r2(d2()), b = r2(d2());
+      return {
+        tema: 6, formato: "input",
+        enunciado: `Calcula alineando las comas: <b>${fmt(a, 2)} + ${fmt(b, 2)}</b>`,
+        respuesta: r2(a + b),
+        explicacion: `Alineo las comas y completo con ceros: ${fmt(a, 2)} + ${fmt(b, 2)} = ${fmt(r2(a + b), 2)}. Estimación de control: ${Math.round(a)} + ${Math.round(b)} ≈ ${Math.round(a) + Math.round(b)}.`
+      };
+    }
+    if (tipo === "resta") {
+      let a = r2(d2()), b = r2(d2());
+      if (b > a) [a, b] = [b, a];
+      if (a === b) a = r2(a + 1.5);
+      const usarEntero = pick([true, false]);
+      if (usarEntero) {
+        const ent = ri(10, 30);
+        const bb = r2(ri(100, ent * 100 - 100) / 100);
+        return {
+          tema: 6, formato: "input",
+          enunciado: `Calcula: <b>${ent} − ${fmt(bb, 2)}</b>`,
+          respuesta: r2(ent - bb),
+          explicacion: `Escribo el entero con decimales: ${ent},00 − ${fmt(bb, 2)} = ${fmt(r2(ent - bb), 2)}. La coma manda: unidades con unidades, décimos con décimos.`
+        };
+      }
+      return {
+        tema: 6, formato: "input",
+        enunciado: `Calcula alineando las comas: <b>${fmt(a, 2)} − ${fmt(b, 2)}</b>`,
+        respuesta: r2(a - b),
+        explicacion: `Alineo las comas: ${fmt(a, 2)} − ${fmt(b, 2)} = ${fmt(r2(a - b), 2)}.`
+      };
+    }
+    if (tipo === "contexto") {
+      const esc = pick([
+        { u: "litros", cont: "Un bidón tiene {A} litros y se le agregan {B} litros.", preg: "¿Cuántos litros hay ahora?", op: "suma" },
+        { u: "km", cont: "Manu debe correr {T} km. Ya corrió {A} km y luego {B} km más.", preg: "¿Cuántos km le faltan?", op: "faltan" },
+        { u: "kg", cont: "Una mochila pesa {A} kg y le sacan un libro de {B} kg.", preg: "¿Cuánto pesa ahora?", op: "resta" },
+        { u: "metros", cont: "Un rollo tiene {T} metros de cinta. Se usan {A} m y después {B} m.", preg: "¿Cuántos metros quedan?", op: "faltan" }
+      ]);
+      const A = r2(ri(150, 900) / 100), B = r2(ri(60, 400) / 100);
+      if (esc.op === "suma") {
+        return {
+          tema: 6, formato: "input", unidad: esc.u,
+          enunciado: esc.cont.replace("{A}", "<b>" + fmt(A, 2) + "</b>").replace("{B}", "<b>" + fmt(B, 2) + "</b>") + "<br>" + esc.preg + " (solo el número)",
+          respuesta: r2(A + B),
+          explicacion: `Juntar es sumar: ${fmt(A, 2)} + ${fmt(B, 2)} = ${fmt(r2(A + B), 2)} ${esc.u}.`
+        };
+      }
+      if (esc.op === "resta") {
+        const AA = r2(A + B);
+        return {
+          tema: 6, formato: "input", unidad: esc.u,
+          enunciado: esc.cont.replace("{A}", "<b>" + fmt(AA, 2) + "</b>").replace("{B}", "<b>" + fmt(B, 2) + "</b>") + "<br>" + esc.preg + " (solo el número)",
+          respuesta: A,
+          explicacion: `Quitar es restar: ${fmt(AA, 2)} − ${fmt(B, 2)} = ${fmt(A, 2)} ${esc.u}.`
+        };
+      }
+      const usado = r2(A + B);
+      const T = Math.ceil(usado) + ri(1, 4);
+      return {
+        tema: 6, formato: "input", unidad: esc.u,
+        enunciado: esc.cont.replace("{T}", "<b>" + fmt(T) + "</b>").replace("{A}", "<b>" + fmt(A, 2) + "</b>").replace("{B}", "<b>" + fmt(B, 2) + "</b>") + "<br>" + esc.preg + " (solo el número)",
+        respuesta: r2(T - usado),
+        explicacion: `Primero junto lo usado: ${fmt(A, 2)} + ${fmt(B, 2)} = ${fmt(usado, 2)}. Luego resto del total: ${fmt(T)},00 − ${fmt(usado, 2)} = ${fmt(r2(T - usado), 2)} ${esc.u}.`
+      };
+    }
+    // completar
+    const a = r2(d2()), c = r2(a + ri(100, 900) / 100);
+    return {
+      tema: 6, formato: "input",
+      enunciado: `¿Qué número falta? <b>${fmt(a, 2)} + ___ = ${fmt(c, 2)}</b>`,
+      respuesta: r2(c - a),
+      explicacion: `Uso la operación inversa: ${fmt(c, 2)} − ${fmt(a, 2)} = ${fmt(r2(c - a), 2)}. Comprobación: ${fmt(a, 2)} + ${fmt(r2(c - a), 2)} = ${fmt(c, 2)}. ✔`
+    };
+  }
+
+  const GENS = { 1: genSecuencia, 2: genAlgebra, 3: genEcuacion, 4: genOrden, 5: genFDP, 6: genDecimal };
+
+  function gen(tema) {
+    let q = GENS[tema]();
+    let guard = 0;
+    while ((!q || q.explicacionOverride) && guard < 10) { q = GENS[tema](); guard++; }
+    return q;
+  }
+
+  // prueba simulada: misma estructura que la prueba real (23 preguntas, 50 pts)
+  const PRUEBA_PLAN = [
+    { tema: 1, pts: 1 },
+    { tema: 2, pts: 2 }, { tema: 2, pts: 2 }, { tema: 2, pts: 2 }, { tema: 2, pts: 2 },
+    { tema: 3, pts: 2 }, { tema: 3, pts: 2 }, { tema: 3, pts: 2 }, { tema: 3, pts: 2 }, { tema: 3, pts: 3 }, { tema: 3, pts: 3 },
+    { tema: 4, pts: 2 }, { tema: 4, pts: 2 }, { tema: 4, pts: 2 }, { tema: 4, pts: 1 },
+    { tema: 5, pts: 2 }, { tema: 5, pts: 2 }, { tema: 5, pts: 2 }, { tema: 5, pts: 3 }, { tema: 5, pts: 3 }, { tema: 5, pts: 3 },
+    { tema: 6, pts: 2 }, { tema: 6, pts: 3 }
+  ];
+
+  function notaChilena(pts, total) {
+    // 60% de exigencia, escala 1,0 a 7,0 (referencial)
+    const corte = total * 0.6;
+    let nota;
+    if (pts < corte) nota = 1 + 3 * pts / corte;
+    else nota = 4 + 3 * (pts - corte) / (total - corte);
+    return Math.round(nota * 10) / 10;
+  }
+
+  return { gen, checkInput, parseUser, fmt, money, PRUEBA_PLAN, notaChilena, shuffle, ri, pick, TEMAS: {
+    1: "Secuencias", 2: "Notación algebraica", 3: "Ecuaciones", 4: "Valor posicional y orden", 5: "Fracciones, decimales y %", 6: "Suma y resta de decimales"
+  }};
+})();
+
+if (typeof module !== "undefined") module.exports = MMCore;
+
+</script>
+<script>
+// ============================================================
+// UI — Matemáticas para Manu
+// ============================================================
+const C = MMCore;
+const $ = sel => document.querySelector(sel);
+const app = document.getElementById("app");
+
+// banner externo opcional (o incrustado en build)
+const BANNER_B64 = "";
+(function(){
+  const cont = document.getElementById("banner");
+  if (BANNER_B64 && BANNER_B64.length > 100) {
+    cont.innerHTML = '<img alt="Matemáticas para Manu" src="data:image/png;base64,' + BANNER_B64 + '">';
+    return;
+  }
+  const img = new Image();
+  img.onload = () => { cont.innerHTML = ""; cont.appendChild(img); };
+  img.alt = "Matemáticas para Manu";
+  img.src = "banner-manu.png";
+})();
+
+// ---------- estado persistente ----------
+const VACIO = () => ({ temas: {1:st0(),2:st0(),3:st0(),4:st0(),5:st0(),6:st0()}, pruebas: [] });
+function st0(){ return { ok:0, total:0, racha:0, mejorRacha:0 }; }
+var S = VACIO();
+try {
+  const raw = localStorage.getItem("manu-mat7");
+  if (raw) { const p = JSON.parse(raw); if (p && p.temas) S = Object.assign(VACIO(), p); }
+} catch(e){}
+function guardar(){ try { localStorage.setItem("manu-mat7", JSON.stringify(S)); } catch(e){} }
+
+const EMOJIS = {1:"🔢",2:"⚙️",3:"⚖️",4:"📏",5:"🍕",6:"➕"};
+const PESOS  = {1:"1 pt",2:"8 pts",3:"14 pts",4:"7 pts",5:"15 pts",6:"5 pts"};
+const OK_MSGS = ["¡Correcto! 🎯","¡Muy bien! ⭐","¡Eso es! 💪","¡Perfecto! 🚀","¡Genial, Manu! 🏆","¡Excelente! ✨"];
+
+// ---------- navegación ----------
+const VISTAS = [
+  { id:"inicio",   ico:"🏠", txt:"Inicio" },
+  { id:"aprende",  ico:"📖", txt:"Aprende" },
+  { id:"practica", ico:"✏️", txt:"Práctica" },
+  { id:"rapido",   ico:"⚡", txt:"Juego" },
+  { id:"prueba",   ico:"🎓", txt:"Prueba" },
+  { id:"progreso", ico:"📊", txt:"Progreso" }
+];
+var vista = "inicio";
+function nav(v){ vista = v; render(); window.scrollTo(0,0); }
+function pintarNav(){
+  document.getElementById("nav").innerHTML = VISTAS.map(v =>
+    `<button class="${vista===v.id?'act':''}" onclick="nav('${v.id}')"><span class="ico">${v.ico}</span>${v.txt}</button>`
+  ).join("");
+}
+
+// ---------- vistas ----------
+function render(){
+  pintarNav();
+  if (vista === "inicio")   return vInicio();
+  if (vista === "aprende")  return vAprende();
+  if (vista === "practica") return vPractica();
+  if (vista === "rapido")   return vRapido();
+  if (vista === "prueba")   return vPrueba();
+  if (vista === "progreso") return vProgreso();
+}
+
+function vInicio(){
+  const tot = Object.values(S.temas).reduce((a,t)=>a+t.total,0);
+  const ok  = Object.values(S.temas).reduce((a,t)=>a+t.ok,0);
+  app.innerHTML = `
+  <div class="card">
+    <h1>¡Hola, Manu! 👋</h1>
+    <p>Esta aplicación acompaña tu <b>guía de estudio</b> y sigue las mismas seis lecciones de la prueba de síntesis.
+    Puedes repasar la teoría en <b>📖 Aprende</b>, ejercitar sin límite en <b>✏️ Práctica</b> (cada ejercicio
+    trae su solución explicada), desafiarte en el <b>⚡ Juego rápido</b> o rendir una <b>🎓 Prueba simulada</b>
+    igual a la real: 23 preguntas y 50 puntos.</p>
+    <p class="sub">Consejo: la prueba concentra el puntaje en <b>Ecuaciones (14 pts)</b> y
+    <b>Fracciones, decimales y porcentajes (15 pts)</b>. Dales prioridad.</p>
+    ${tot>0 ? `<p class="racha">Llevas ${ok} correctas de ${tot} intentos en total. ¡Sigue así!</p>` : ""}
+  </div>
+  <div class="card">
+    <h2>Los temas de la prueba</h2>
+    <div class="grid">
+      ${[1,2,3,4,5,6].map(t=>`
+        <button class="temaBtn" onclick="irPractica(${t})">
+          <span class="em">${EMOJIS[t]}</span>
+          <span>Tema ${t}: ${C.TEMAS[t]}<small>${PESOS[t]} en la prueba · practicar →</small></span>
+        </button>`).join("")}
+    </div>
+  </div>
+  <div class="card centrado">
+    <button class="btn naranjo" onclick="nav('prueba')">🎓 Rendir prueba simulada</button>
+    <button class="btn" onclick="nav('rapido')">⚡ Juego rápido (10 preguntas)</button>
+  </div>`;
+}
+
+// ---------- Aprende ----------
+const TEORIA = {
+ 1: {
+  idea: "Una <b>secuencia</b> es una lista de números que sigue una regla. Regla <b>de paso</b>: parte en un número y suma o resta siempre lo mismo. Regla <b>de posición</b>: fórmula con n (el lugar del término) que te lleva directo a cualquier término.",
+  ojo: "Lee bien qué regla te dan. «Parte en 5 y suma 3» es de paso; «3n + 2» es de posición. Ambas pueden generar la misma secuencia.",
+  ej: "Regla 3n + 2, término 5: sustituyo n = 5 → 3 × 5 + 2 = 17."
+ },
+ 2: {
+  idea: "Las letras representan números. <b>3x</b> significa 3 × x; <b>x/2</b> es x ÷ 2; <b>x²</b> es x × x. Una <b>máquina</b> aplica operaciones en orden; para volver atrás se usan las <b>inversas</b> en orden contrario. <b>Reducir</b> es juntar términos del mismo tipo: 5x + 2x = 7x.",
+  ojo: "x + x = 2x, pero x × x = x². Y 3x + 2y no se puede juntar: son tipos distintos.",
+  ej: "Si p = 6 y q = 2: 3p − 4q = 18 − 8 = 10 (primero multiplico, después resto)."
+ },
+ 3: {
+  idea: "Una <b>ecuación</b> es una balanza en equilibrio: lo que haces a un lado, lo haces al otro. El objetivo es <b>dejar la x sola</b> deshaciendo con operaciones inversas: lo que suma pasa restando; lo que multiplica pasa dividiendo.",
+  ojo: "Un movimiento por línea, y al final <b>comprueba</b> sustituyendo tu resultado en la ecuación original. En los problemas: «el doble» = 2x, «aumentado en 7» = +7, «da» = signo igual.",
+  ej: "2x + 3 = 11 → resto 3: 2x = 8 → divido por 2: x = 4. Compruebo: 2 × 4 + 3 = 11 ✔"
+ },
+ 4: {
+  idea: "Para <b>ordenar</b>, convierte todo a decimal y piensa en la recta numérica: crece hacia la derecha. En negativos, el que «se ve más grande» es <b>menor</b> (−7 < −2). La <b>forma estándar</b> escribe números grandes como (número entre 1 y 10) × 10ⁿ.",
+  ojo: "0,5 = 0,50 (agregar ceros al final no cambia). Para comparar 0,5 con 0,45 iguala decimales: 0,50 > 0,45. En forma estándar el exponente cuenta los corrimientos de la coma.",
+  ej: "380.000 = 3,8 × 10⁵ (la coma se corrió 5 lugares)."
+ },
+ 5: {
+  idea: "Fracción, decimal y porcentaje son <b>tres formas del mismo número</b>: 1/2 = 0,5 = 50%. Conversiones: F→D divide; D→P multiplica por 100; P→F escribe sobre 100 y simplifica. En un <b>gráfico circular</b> los sectores suman 100%. «El p% <b>de</b> algo» = multiplicar.",
+  ojo: "Atajos: 50% mitad, 25% cuarta parte, 10% dividir por 10, 5% la mitad del 10%. En descuentos: primero calcula el descuento y después réstalo del precio.",
+  ej: "15% de 2.000 → 10% = 200 y 5% = 100 → 300."
+ },
+ 6: {
+  idea: "Para sumar o restar decimales, <b>alinea las comas</b> (unidades con unidades, décimos con décimos) y completa con ceros: 3,8 = 3,80. Antes de calcular, <b>estima</b> redondeando para controlar tu resultado.",
+  ojo: "Para restar desde un entero, escríbelo con coma: 20 = 20,00. Y termina los problemas con su unidad (kg, km, litros).",
+  ej: "20 − 4,35 → 20,00 − 4,35 = 15,65 (estimación: cerca de 15 y algo ✔)."
+ }
+};
+function vAprende(){
+  app.innerHTML = `<div class="card"><h1>📖 Aprende: lo esencial de cada tema</h1>
+  <p class="sub">Toca un tema para abrirlo. Es el resumen de tu guía; para el detalle completo, vuelve a ella.</p></div>` +
+  [1,2,3,4,5,6].map(t=>`
+    <div class="acordeon" id="ac${t}">
+      <button onclick="document.getElementById('ac${t}').classList.toggle('abierto')">${EMOJIS[t]} Tema ${t}: ${C.TEMAS[t]} · ${PESOS[t]}</button>
+      <div class="cuerpo">
+        <p>${TEORIA[t].idea}</p>
+        <div class="ojo"><b>⚠️ Ojo:</b> ${TEORIA[t].ojo}</div>
+        <div class="ejemplo"><b>Ejemplo:</b> ${TEORIA[t].ej}</div>
+        <button class="btn chico" onclick="irPractica(${t})">✏️ Practicar este tema</button>
+      </div>
+    </div>`).join("");
+}
+
+// ---------- Práctica ----------
+var PR = { tema:null, q:null, respondido:false, sel:null, orden:[] };
+function irPractica(t){ PR = { tema:t, q:C.gen(t), respondido:false, sel:null, orden:[] }; vista="practica"; render(); window.scrollTo(0,0); }
+
+function vPractica(){
+  if (!PR.tema){
+    app.innerHTML = `<div class="card"><h1>✏️ Práctica por tema</h1>
+      <p class="sub">Ejercicios nuevos cada vez, con solución explicada. Elige un tema:</p>
+      <div class="grid">${[1,2,3,4,5,6].map(t=>{
+        const st=S.temas[t];
+        return `<button class="temaBtn" onclick="irPractica(${t})"><span class="em">${EMOJIS[t]}</span>
+        <span>Tema ${t}: ${C.TEMAS[t]}<small>${st.total? st.ok+" de "+st.total+" correctas · mejor racha "+st.mejorRacha : "aún sin intentos"} · ${PESOS[t]}</small></span></button>`;
+      }).join("")}</div></div>`;
+    return;
+  }
+  const q = PR.q, st = S.temas[PR.tema];
+  let cuerpo = "";
+  if (q.formato === "input"){
+    cuerpo = `<input class="resp" id="resp" inputmode="text" autocomplete="off"
+      placeholder="Tu respuesta" onkeydown="if(event.key==='Enter')comprobar()">
+      ${q.unidad?`<span class="unidad">${q.unidad}</span>`:""}`;
+  } else if (q.formato === "mc"){
+    const ops = q.opcionesHtml || q.opciones;
+    cuerpo = `<div class="ops" id="ops">${ops.map((o,i)=>`<button onclick="selMC(${i})" id="op${i}">${o}</button>`).join("")}</div>`;
+  } else {
+    cuerpo = `<div class="chips" id="chips">${q.items.map((it,i)=>`<span class="chip" id="ch${i}" onclick="tocaChip(${i})">${it}</span>`).join("")}</div>
+    <p class="sub">Tu orden (de menor a mayor):</p>
+    <div class="zonaOrden" id="zona"></div>
+    <button class="btn gris chico" onclick="deshacerChip()">↩︎ Deshacer</button>`;
+  }
+  app.innerHTML = `<div class="card">
+    <p class="sub">${EMOJIS[PR.tema]} Tema ${PR.tema}: ${C.TEMAS[PR.tema]} ·
+      <span class="racha">racha: ${st.racha} 🔥</span></p>
+    <div class="enun">${q.enunciado}</div>
+    ${q.grafico ? `<canvas class="pie" id="pie" width="420" height="260"></canvas>` : ""}
+    ${cuerpo}
+    <div id="fb"></div>
+    <div style="margin-top:10px">
+      <button class="btn" id="btnComp" onclick="comprobar()">Comprobar</button>
+      <button class="btn gris" onclick="mostrarSol()">No sé, muéstrame 🤔</button>
+      <button class="btn gris" onclick="PR.tema=null;render()">← Temas</button>
+    </div>
+  </div>`;
+  if (q.grafico) dibujarPie(document.getElementById("pie"), q.grafico);
+  if (q.formato === "input") setTimeout(()=>{const r=$("#resp"); if(r) r.focus();},50);
+}
+
+function selMC(i){
+  if (PR.respondido) return;
+  PR.sel = i;
+  document.querySelectorAll("#ops button").forEach((b,j)=>b.classList.toggle("sel", j===i));
+}
+function tocaChip(i){
+  if (PR.respondido) return;
+  const ch = document.getElementById("ch"+i);
+  if (ch.classList.contains("usado")) return;
+  ch.classList.add("usado");
+  PR.orden.push(PR.q.items[i]);
+  const z = document.getElementById("zona");
+  z.innerHTML = PR.orden.map(o=>`<span class="chip">${o}</span>`).join("");
+}
+function deshacerChip(){
+  if (PR.respondido || !PR.orden.length) return;
+  const ult = PR.orden.pop();
+  const idx = PR.q.items.indexOf(ult);
+  document.getElementById("ch"+idx).classList.remove("usado");
+  document.getElementById("zona").innerHTML = PR.orden.map(o=>`<span class="chip">${o}</span>`).join("");
+}
+
+function evaluar(q){
+  if (q.formato === "input"){
+    const el = $("#resp");
+    return el ? C.checkInput(el.value, q.respuesta) : false;
+  }
+  if (q.formato === "mc") return PR.sel === q.respuesta;
+  return PR.orden.join("|") === q.orden.join("|");
+}
+function comprobar(){
+  if (PR.respondido) return;
+  const q = PR.q;
+  if (q.formato==="input" && (!$("#resp") || $("#resp").value.trim()==="")) return;
+  if (q.formato==="mc" && PR.sel===null) return;
+  if (q.formato==="order" && PR.orden.length !== q.items.length) return;
+  const ok = evaluar(q);
+  registrar(ok);
+  feedback(ok, false);
+}
+function mostrarSol(){
+  if (PR.respondido) return;
+  registrar(false);
+  feedback(false, true);
+}
+function registrar(ok){
+  PR.respondido = true;
+  const st = S.temas[PR.tema];
+  st.total++;
+  if (ok){ st.ok++; st.racha++; st.mejorRacha = Math.max(st.mejorRacha, st.racha); }
+  else st.racha = 0;
+  guardar();
+}
+function feedback(ok, mostrada){
+  const q = PR.q;
+  if (q.formato==="mc"){
+    document.querySelectorAll("#ops button").forEach((b,j)=>{
+      if (j===q.respuesta) b.classList.add("ok");
+      else if (j===PR.sel && !ok) b.classList.add("mal");
+      b.disabled = true;
+    });
+  }
+  const st = S.temas[PR.tema];
+  const correcta = q.formato==="input" ? (typeof q.respuesta==="string" ? q.respuesta : C.fmt(q.respuesta) + (q.unidad? " " + q.unidad : ""))
+    : q.formato==="mc" ? (q.opcionesHtml? q.opcionesHtml[q.respuesta] : q.opciones[q.respuesta])
+    : q.orden.join(" < ");
+  $("#fb").innerHTML = `<div class="feedback ${ok?'ok':'mal'}">
+    <div class="tit">${ok ? C.pick(OK_MSGS) : (mostrada ? "Aquí está la solución 💡" : "Casi… mira cómo se hace 💡")}</div>
+    ${ok? "" : `<p><b>Respuesta correcta:</b> ${correcta}</p>`}
+    <p>${q.explicacion}</p>
+    ${ok && st.racha>0 && st.racha%5===0 ? `<p class="racha">¡Racha de ${st.racha}! 🔥🔥</p>`:""}
+  </div>`;
+  $("#btnComp").outerHTML = `<button class="btn naranjo" onclick="irPractica(${PR.tema})">Otra pregunta →</button>`;
+}
+
+// ---------- gráfico circular ----------
+function dibujarPie(canvas, g){
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height, cx = W*0.38, cy = H/2, r = Math.min(W,H)*0.38;
+  const colores = ["#4472C4","#ED7D31","#A5A5A5","#FFC000"];
+  ctx.clearRect(0,0,W,H);
+  let ang = -Math.PI/2;
+  const labels = [];
+  g.sectores.forEach((s,i)=>{
+    const v = g.valores[i];
+    const a2 = ang + v/100*2*Math.PI;
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,r,ang,a2); ctx.closePath();
+    ctx.fillStyle = colores[i%4]; ctx.fill();
+    ctx.strokeStyle = "#141b3c"; ctx.lineWidth = 2; ctx.stroke();
+    const mid = (ang+a2)/2;
+    labels.push({ nombre: s[0], val: s[1], mid });
+    ang = a2;
+  });
+  ctx.font = "bold 13px Arial"; ctx.fillStyle = "#eef2ff";
+  labels.forEach(L=>{
+    const lx = cx + Math.cos(L.mid)*(r+14), ly = cy + Math.sin(L.mid)*(r+14);
+    ctx.textAlign = Math.cos(L.mid) >= 0 ? "left" : "right";
+    const txt = L.nombre + (L.val === null ? " ?" : " " + L.val + "%");
+    ctx.fillText(txt, lx, ly+4);
+  });
+}
+
+// ---------- Juego rápido ----------
+var JR = null;
+function vRapido(){
+  if (!JR){
+    app.innerHTML = `<div class="card centrado"><h1>⚡ Juego rápido</h1>
+      <p>10 preguntas de todos los temas, una tras otra. Sin nota, solo puntos y racha. ¿Listo?</p>
+      <button class="btn naranjo" onclick="JR={i:0,ok:0,qs:planRapido(),t0:Date.now()};render()">¡Partir! 🚀</button></div>`;
+    return;
+  }
+  if (JR.i >= JR.qs.length){
+    const seg = Math.round((Date.now()-JR.t0)/1000);
+    const msg = JR.ok>=9?"¡Impresionante, Manu! 🏆":JR.ok>=7?"¡Muy bien! 💪":JR.ok>=5?"Buen avance, sigue practicando ⭐":"No te desanimes: revisa Aprende y vuelve a intentarlo 💡";
+    app.innerHTML = `<div class="card centrado"><h1>Resultado</h1>
+      <div class="notaBig">${JR.ok} / ${JR.qs.length}</div>
+      <p>${msg}</p><p class="sub">Tiempo: ${Math.floor(seg/60)} min ${seg%60} s</p>
+      <button class="btn naranjo" onclick="JR=null;render()">Jugar de nuevo ⚡</button>
+      <button class="btn gris" onclick="JR=null;nav('inicio')">Inicio</button></div>`;
+    return;
+  }
+  PR = { tema: JR.qs[JR.i].tema, q: JR.qs[JR.i], respondido:false, sel:null, orden:[], modo:"rapido" };
+  const q = PR.q;
+  let cuerpo = "";
+  if (q.formato === "input"){
+    cuerpo = `<input class="resp" id="resp" autocomplete="off" placeholder="Tu respuesta" onkeydown="if(event.key==='Enter')comprobarJR()">${q.unidad?`<span class="unidad">${q.unidad}</span>`:""}`;
+  } else if (q.formato === "mc"){
+    const ops = q.opcionesHtml || q.opciones;
+    cuerpo = `<div class="ops" id="ops">${ops.map((o,i)=>`<button onclick="selMC(${i})" id="op${i}">${o}</button>`).join("")}</div>`;
+  } else {
+    cuerpo = `<div class="chips" id="chips">${q.items.map((it,i)=>`<span class="chip" id="ch${i}" onclick="tocaChip(${i})">${it}</span>`).join("")}</div>
+    <p class="sub">Tu orden (de menor a mayor):</p><div class="zonaOrden" id="zona"></div>
+    <button class="btn gris chico" onclick="deshacerChip()">↩︎ Deshacer</button>`;
+  }
+  app.innerHTML = `<div class="card">
+    <div class="barra"><i style="width:${JR.i/JR.qs.length*100}%"></i></div>
+    <p class="sub">Pregunta ${JR.i+1} de ${JR.qs.length} · ${EMOJIS[q.tema]} ${C.TEMAS[q.tema]} · <span class="racha">${JR.ok} ✔</span></p>
+    <div class="enun">${q.enunciado}</div>
+    ${q.grafico ? `<canvas class="pie" id="pie" width="420" height="260"></canvas>` : ""}
+    ${cuerpo}
+    <div id="fb"></div>
+    <div style="margin-top:10px"><button class="btn" id="btnComp" onclick="comprobarJR()">Comprobar</button></div>
+  </div>`;
+  if (q.grafico) dibujarPie(document.getElementById("pie"), q.grafico);
+  if (q.formato === "input") setTimeout(()=>{const r=$("#resp"); if(r) r.focus();},50);
+}
+function planRapido(){
+  const temas = C.shuffle([1,2,3,4,5,6,2,3,5, C.pick([3,5])]);
+  return temas.map(t=>C.gen(t));
+}
+function comprobarJR(){
+  if (PR.respondido) return;
+  const q = PR.q;
+  if (q.formato==="input" && (!$("#resp") || $("#resp").value.trim()==="")) return;
+  if (q.formato==="mc" && PR.sel===null) return;
+  if (q.formato==="order" && PR.orden.length !== q.items.length) return;
+  PR.respondido = true;
+  const ok = evaluar(q);
+  if (ok) JR.ok++;
+  // también alimenta las estadísticas del tema
+  const st = S.temas[q.tema]; st.total++; if(ok){st.ok++; st.racha++; st.mejorRacha=Math.max(st.mejorRacha,st.racha);} else st.racha=0;
+  guardar();
+  if (q.formato==="mc"){
+    document.querySelectorAll("#ops button").forEach((b,j)=>{
+      if (j===q.respuesta) b.classList.add("ok");
+      else if (j===PR.sel && !ok) b.classList.add("mal");
+      b.disabled = true;
+    });
+  }
+  const correcta = q.formato==="input" ? (typeof q.respuesta==="string"? q.respuesta : C.fmt(q.respuesta))
+    : q.formato==="mc" ? (q.opcionesHtml? q.opcionesHtml[q.respuesta] : q.opciones[q.respuesta]) : q.orden.join(" < ");
+  $("#fb").innerHTML = `<div class="feedback ${ok?'ok':'mal'}"><div class="tit">${ok?C.pick(OK_MSGS):"La correcta era: "+correcta}</div><p>${q.explicacion}</p></div>`;
+  $("#btnComp").outerHTML = `<button class="btn naranjo" onclick="JR.i++;render()">Siguiente →</button>`;
+}
+
+// ---------- Prueba simulada ----------
+var PS = null;
+function vPrueba(){
+  if (!PS){
+    app.innerHTML = `<div class="card"><h1>🎓 Prueba simulada</h1>
+      <p>Igual que la real: <b>23 preguntas y 50 puntos</b>, con el mismo peso por tema
+      (ecuaciones 14 pts, fracciones/decimales/porcentajes 15 pts...). No hay pistas durante la prueba:
+      las soluciones se muestran al final, como cuando la profesora la devuelve corregida.</p>
+      <p class="sub">Puedes activar el cronómetro si quieres simular el tiempo real (opcional).</p>
+      <label style="font-size:15px"><input type="checkbox" id="usarCrono"> Usar cronómetro</label><br><br>
+      <button class="btn naranjo" onclick="iniciarPrueba()">Comenzar la prueba 📝</button></div>`;
+    return;
+  }
+  if (PS.fin) return vResultadoPrueba();
+  const item = PS.plan[PS.i], q = PS.qs[PS.i];
+  let cuerpo = "";
+  if (q.formato === "input"){
+    cuerpo = `<input class="resp" id="resp" autocomplete="off" placeholder="Tu respuesta" value="${PS.resp[PS.i]!==null&&PS.resp[PS.i]!==undefined?String(PS.resp[PS.i]).replace(/"/g,"&quot;"):""}"
+      onkeydown="if(event.key==='Enter')avanzarPrueba(1)">${q.unidad?`<span class="unidad">${q.unidad}</span>`:""}`;
+  } else if (q.formato === "mc"){
+    const ops = q.opcionesHtml || q.opciones;
+    cuerpo = `<div class="ops" id="ops">${ops.map((o,i)=>`<button class="${PS.resp[PS.i]===i?'sel':''}" onclick="selPS(${i})" id="op${i}">${o}</button>`).join("")}</div>`;
+  } else {
+    const usados = PS.resp[PS.i] || [];
+    cuerpo = `<div class="chips" id="chips">${q.items.map((it,i)=>`<span class="chip ${usados.includes(it)?'usado':''}" id="ch${i}" onclick="tocaChipPS(${i})">${it}</span>`).join("")}</div>
+    <p class="sub">Tu orden (de menor a mayor):</p>
+    <div class="zonaOrden" id="zona">${usados.map(o=>`<span class="chip">${o}</span>`).join("")}</div>
+    <button class="btn gris chico" onclick="deshacerPS()">↩︎ Deshacer</button>`;
+  }
+  app.innerHTML = `<div class="card">
+    <div class="barra"><i style="width:${PS.i/23*100}%"></i></div>
+    <p class="sub">Pregunta ${PS.i+1} de 23 · ${EMOJIS[item.tema]} ${C.TEMAS[item.tema]} · vale <b>${item.pts} pt${item.pts>1?"s":""}</b>
+      ${PS.crono? ` · <span class="crono" id="crono"></span>`:""}</p>
+    <div class="enun">${q.enunciado}</div>
+    ${q.grafico ? `<canvas class="pie" id="pie" width="420" height="260"></canvas>` : ""}
+    ${cuerpo}
+    <div style="margin-top:12px">
+      ${PS.i>0? `<button class="btn gris" onclick="avanzarPrueba(-1)">← Anterior</button>`:""}
+      <button class="btn" onclick="avanzarPrueba(1)">${PS.i===22? "Terminar y corregir ✅":"Siguiente →"}</button>
+      <button class="btn gris chico" onclick="if(confirm('¿Salir de la prueba? Se perderá el avance.')){PS=null;render()}">Salir</button>
+    </div>
+  </div>`;
+  if (q.grafico) dibujarPie(document.getElementById("pie"), q.grafico);
+  tickCrono();
+}
+function iniciarPrueba(){
+  const crono = $("#usarCrono") && $("#usarCrono").checked;
+  PS = { plan: C.PRUEBA_PLAN.slice(), qs: C.PRUEBA_PLAN.map(p=>C.gen(p.tema)), resp: Array(23).fill(null),
+         i:0, fin:false, crono, t0: Date.now() };
+  render();
+}
+function selPS(i){ PS.resp[PS.i] = i; document.querySelectorAll("#ops button").forEach((b,j)=>b.classList.toggle("sel", j===i)); }
+function tocaChipPS(i){
+  const q = PS.qs[PS.i];
+  const ch = document.getElementById("ch"+i);
+  if (ch.classList.contains("usado")) return;
+  if (!Array.isArray(PS.resp[PS.i])) PS.resp[PS.i] = [];
+  if (PS.resp[PS.i].length >= q.items.length) return;
+  ch.classList.add("usado");
+  PS.resp[PS.i].push(q.items[i]);
+  document.getElementById("zona").innerHTML = PS.resp[PS.i].map(o=>`<span class="chip">${o}</span>`).join("");
+}
+function deshacerPS(){
+  const arr = PS.resp[PS.i];
+  if (!Array.isArray(arr) || !arr.length) return;
+  const ult = arr.pop();
+  const idx = PS.qs[PS.i].items.indexOf(ult);
+  const ch = document.getElementById("ch"+idx); if (ch) ch.classList.remove("usado");
+  document.getElementById("zona").innerHTML = arr.map(o=>`<span class="chip">${o}</span>`).join("");
+}
+function avanzarPrueba(dir){
+  const q = PS.qs[PS.i];
+  if (q.formato==="input"){ const el=$("#resp"); if (el) PS.resp[PS.i] = el.value; }
+  if (dir === -1){ PS.i--; render(); return; }
+  if (PS.i === 22){ PS.fin = true; corregirPrueba(); render(); window.scrollTo(0,0); return; }
+  PS.i++; render(); window.scrollTo(0,0);
+}
+function corregirPrueba(){
+  let pts = 0; const porTema = {};
+  PS.detalle = PS.plan.map((item,i)=>{
+    const q = PS.qs[i]; const r = PS.resp[i];
+    let ok = false;
+    if (q.formato==="input") ok = r!==null && r!==undefined && String(r).trim()!=="" && C.checkInput(r, q.respuesta);
+    else if (q.formato==="mc") ok = r === q.respuesta;
+    else ok = Array.isArray(r) && r.join("|") === q.orden.join("|");
+    if (ok) pts += item.pts;
+    porTema[item.tema] = porTema[item.tema] || {ok:0,tot:0,pts:0,ptsTot:0};
+    porTema[item.tema].tot++; porTema[item.tema].ptsTot += item.pts;
+    if (ok){ porTema[item.tema].ok++; porTema[item.tema].pts += item.pts; }
+    return { ok, item, q, r };
+  });
+  PS.pts = pts; PS.porTema = porTema;
+  PS.seg = Math.round((Date.now()-PS.t0)/1000);
+  S.pruebas.push({ fecha: new Date().toISOString().slice(0,10), pts, seg: PS.crono? PS.seg : null });
+  if (S.pruebas.length > 8) S.pruebas = S.pruebas.slice(-8);
+  guardar();
+}
+function vResultadoPrueba(){
+  const nota = C.notaChilena(PS.pts, 50);
+  const color = PS.pts >= 30 ? "var(--verde)" : "var(--naranjo2)";
+  const peores = Object.entries(PS.porTema).filter(([t,d])=>d.pts < d.ptsTot).sort((a,b)=>(a[1].pts/a[1].ptsTot)-(b[1].pts/b[1].ptsTot)).slice(0,2);
+  app.innerHTML = `<div class="card centrado">
+    <h1>Resultado de tu prueba simulada</h1>
+    <div class="notaBig" style="color:${color}">${PS.pts} / 50</div>
+    <p>Nota referencial (60% exigencia): <b style="font-size:22px">${C.fmt(nota,1)}</b></p>
+    ${PS.crono? `<p class="sub">Tiempo: ${Math.floor(PS.seg/60)} min ${PS.seg%60} s</p>`:""}
+    <p>${PS.pts>=45?"¡Espectacular, Manu! Llegas más que listo 🏆":PS.pts>=38?"¡Muy bien! Un repaso liviano y quedas perfecto 💪":PS.pts>=30?"Vas aprobando: refuerza los temas de abajo y sube más ⭐":"Aún queda tarde: repasa los temas marcados y vuelve a intentarlo. ¡Tú puedes! 💡"}</p>
+  </div>
+  <div class="card"><h2>Puntaje por tema</h2>
+    ${Object.entries(PS.porTema).map(([t,d])=>`
+      <div class="statfila"><span>${EMOJIS[t]} ${C.TEMAS[t]}</span><b>${d.pts} / ${d.ptsTot} pts</b></div>
+      <div class="barra"><i style="width:${d.pts/d.ptsTot*100}%"></i></div>`).join("")}
+    ${peores.length? `<p class="ojo">📌 Antes de la prueba de verdad, repasa: ${peores.map(([t])=>`<b>${C.TEMAS[t]}</b>`).join(" y ")}.</p>`:""}
+  </div>
+  <div class="card"><h2>Revisión pregunta por pregunta</h2>
+    ${PS.detalle.map((d,i)=>{
+      const correcta = d.q.formato==="input" ? (typeof d.q.respuesta==="string"? d.q.respuesta : C.fmt(d.q.respuesta))
+        : d.q.formato==="mc" ? (d.q.opcionesHtml? d.q.opcionesHtml[d.q.respuesta] : d.q.opciones[d.q.respuesta])
+        : d.q.orden.join(" < ");
+      return `<div class="feedback ${d.ok?'ok':'mal'}" style="margin:8px 0">
+        <div class="tit">${d.ok?"✔":"✘"} Pregunta ${i+1} · ${C.TEMAS[d.item.tema]} · ${d.ok? d.item.pts : 0}/${d.item.pts} pts</div>
+        <div class="sub" style="margin-bottom:6px">${d.q.enunciado}</div>
+        ${d.ok? "" : `<p><b>Respuesta correcta:</b> ${correcta}</p><p>${d.q.explicacion}</p>`}
+      </div>`;
+    }).join("")}
+    <button class="btn naranjo" onclick="PS=null;render()">Rendir otra prueba 🎓</button>
+    <button class="btn gris" onclick="PS=null;nav('progreso')">Ver mi progreso</button>
+  </div>`;
+}
+function tickCrono(){
+  if (!PS || !PS.crono || PS.fin) return;
+  const el = document.getElementById("crono");
+  if (el){ const s = Math.round((Date.now()-PS.t0)/1000); el.textContent = "⏱ " + Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
+  setTimeout(tickCrono, 1000);
+}
+
+// ---------- Progreso ----------
+function vProgreso(){
+  const filas = [1,2,3,4,5,6].map(t=>{
+    const st = S.temas[t];
+    const pct = st.total? Math.round(st.ok/st.total*100) : 0;
+    const medallas = (st.ok>=25?"🏆":"") + (st.ok>=10?"⭐":"") + (st.mejorRacha>=5?"🔥":"");
+    return `<div class="statfila"><span>${EMOJIS[t]} ${C.TEMAS[t]}<span class="medalla">${medallas}</span></span>
+      <span><b>${st.ok}</b> / ${st.total} ${st.total? "("+pct+"%)":""}</span></div>
+    <div class="barra"><i style="width:${pct}%"></i></div>`;
+  }).join("");
+  const hist = S.pruebas.length ? `<h2 style="margin-top:16px">Pruebas simuladas</h2>
+    <table class="mini"><tr><th>Fecha</th><th>Puntaje</th><th>Nota ref.</th><th>Tiempo</th></tr>
+    ${S.pruebas.slice().reverse().map(p=>`<tr><td>${p.fecha}</td><td>${p.pts}/50</td><td>${C.fmt(C.notaChilena(p.pts,50),1)}</td><td>${p.seg?Math.floor(p.seg/60)+" min":"—"}</td></tr>`).join("")}</table>` : "";
+  app.innerHTML = `<div class="card"><h1>📊 Tu progreso</h1>
+    <p class="sub">Medallas: ⭐ 10 correctas · 🏆 25 correctas · 🔥 racha de 5</p>
+    ${filas}${hist}
+    <br><button class="btn gris chico" onclick="if(confirm('¿Borrar todo el progreso?')){S=VACIO();guardar();render()}">Reiniciar progreso</button>
+  </div>`;
+}
+
+render();
+</script>
+</body>
+</html>
